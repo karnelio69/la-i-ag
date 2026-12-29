@@ -10,14 +10,14 @@ const rubric=[
 'Порядок коэффициентов|Правило вычислений|Частное и остаток',
 'Определение и виды|Сложение, скаляр и транспонирование|Размеры и правило произведения',
 'Определение через перестановки|Свойства строк и доказательства|Разложение и определитель произведения',
-'Три элементарных преобразования|Ранг через миноры|Ведущие элементы',
+'Четыре преобразования из лекции 5|Ранг через миноры|Ведущие элементы',
 'Условие существования|Доказательство через дополнения|Два способа обращения',
 'Сторона умножения|Решение через обратную|Гаусс и транспонирование',
 'Условия теоремы|Замена столбца и формула|Доказательство',
 'Расширенная матрица|Прямой ход и совместность|Обратный ход',
 'Операции и замкнутость|Аксиомы|Примеры пространств',
-'Определения зависимости и независимости|Критерий зависимости|Базис и единственность координат',
-'Размерность ядра|ФСР и фундаментальная матрица|Общее решение неоднородной системы',
+'Определения зависимости и независимости|Критерий зависимости|МЛНС, базис и единственность координат',
+'Условие r &lt; n и свойства решений|ФСР и фундаментальная матрица|Общее решение неоднородной системы',
 'Вектор и длина|Сложение и вычитание|Умножение на число',
 'Ортонормированный базис|Координаты и орт|Направляющие косинусы',
 'Определение и свойства с обоснованием|Длина, угол и ортогональность|Вывод двух проекций',
@@ -194,12 +194,12 @@ function rate(){state.rated=true;save();archive();score()}
 function results(){
  archive()
  const grades=grade()
- const theoryHTML=Q().body.split('\n').map(l=>l.startsWith('#')?'<h4>'+l.slice(1)+'</h4>':l.startsWith('=')?'<div class="eq">'+l.slice(1)+'</div>':'<p>'+l.replaceAll(' < ',' &lt; ')+'</p>').join('')
+ const theoryHTML=lectureAnswer(Q())
  const practical=items.map((g,i)=>'<article>'+taskTitle(g,i)+'<h4 class="'+(grades[i].every(Boolean)?'pass':'retry')+'">Верных блоков ответа '+grades[i].filter(Boolean).length+' из '+g.fields.length+'</h4>'+g.fields.map((f,j)=>{
  let a=state.val[i][j],good=grades[i][j],text=f.opts.length?(a[0]===''?'—':escapeText(f.opts[Number(a[0])]||'—')):a.map((s,h)=>(h>0?(h%f.k===0?'<br>':' · '):'')+(s.trim()?escapeText(s):'—')).join('')
  return '<p><b>'+f.label+'</b><br><span class="'+(good?'pass':'retry')+'">'+(good?'✓ Верно':a.some(s=>!s.trim())?'Ответ неполный':'Ошибка')+'</span><br>'+text+'</p>'
  }).join('')+'<details><summary>Ответ и пошаговое решение</summary><div class="steps">'+drill.solution(g)+'</div></details>'+relatedFormulas(g.n)+(grades[i].every(Boolean)?'':'<button class="action jAgain" onclick="exam.redo('+i+')">Решить заново</button>')+'</article>').join('')
- $('list').innerHTML=`<section class="trainer exam"><article><div class="exRow"><h3 id="examScore"></h3><button class="blue" onclick="go(12)">История экзаменов</button><button class="blue" onclick="go(13)">Статистика</button>${journal.notice()}<button class="action" onclick="exam.again()">Новый билет</button></div><small>${state.expired?'Время истекло. Билет сдан автоматически.':'Билет сдан.'} Затрачено ${time(state.end-state.begin)} из ${Number(state.minutes)} мин.</small>${progress()}<p>Проверены числовые ответы и выбранные варианты. Построения и ход решения сверь с разбором.</p></article><article><small>Теория · Вопрос ${Q().code}</small><h3>${Q().title}</h3><p>${escapeText(Q().prompt)}</p><h4>Твой ответ</h4><p class="exText">${escapeText(state.text)||'Письменного ответа нет. Если отвечал устно, сравни свой ответ с образцом.'}</p><details open><summary>Образец ответа</summary>${theoryHTML}</details><div class="thRefs">${Q().refs.map(([i,p])=>'<button class="blue" onclick="read('+i+','+p+')">'+docs[i][0]+' · с. '+p+'</button>').join('')}</div><h4>Что было в твоём ответе?</h4>${rubric[state.q].split('|').map((x,i)=>'<label class="exCheck"><input type="checkbox" '+(state.marks[i]?'checked':'')+' onchange="exam.mark('+i+',this.checked)">'+x+'</label>').join('')}<p role="status" id="selfScore"></p><button class="action" onclick="exam.rate()">Учесть самооценку</button></article>${practical}<button class="solve" onclick="exam.again()">Новый билет</button></section>`
+ $('list').innerHTML=`<section class="trainer exam"><article><div class="exRow"><h3 id="examScore"></h3><button class="blue" onclick="go(12)">История экзаменов</button><button class="blue" onclick="go(13)">Статистика</button>${journal.notice()}<button class="action" onclick="exam.again()">Новый билет</button></div><small>${state.expired?'Время истекло. Билет сдан автоматически.':'Билет сдан.'} Затрачено ${time(state.end-state.begin)} из ${Number(state.minutes)} мин.</small>${progress()}<p>Проверены числовые ответы и выбранные варианты. Построения и ход решения сверь с разбором.</p></article><article><small>Теория · Вопрос ${Q().code}</small><h3>${Q().title}</h3><p>${escapeText(Q().prompt)}</p><h4>Твой ответ</h4><p class="exText">${escapeText(state.text)||'Письменного ответа нет. Если отвечал устно, сравни свой ответ с образцом.'}</p><details open><summary>Образец ответа</summary>${theoryHTML}</details><div class="thRefs">${lectureRefs(Q())}</div><h4>Что было в твоём ответе?</h4>${rubric[state.q].split('|').map((x,i)=>'<label class="exCheck"><input type="checkbox" '+(state.marks[i]?'checked':'')+' onchange="exam.mark('+i+',this.checked)">'+x+'</label>').join('')}<p role="status" id="selfScore"></p><button class="action" onclick="exam.rate()">Учесть самооценку</button></article>${practical}<button class="solve" onclick="exam.again()">Новый билет</button></section>`
  score()
 }
 function again(){if(running())return;state=null;items=[];save();show()}

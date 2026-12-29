@@ -128,9 +128,9 @@ const smart=(()=>{
   const q=questions[x.i]
   let html=`<small>Теория · Вопрос ${q.code}</small><h3>${q.title}</h3><p>${q.prompt.replaceAll('<','&lt;')}</p><label for="smartText">Ответь вслух или запиши свой ответ</label><textarea rows="5" id="smartText" ${card.shown?'readonly':''}></textarea>`
   if(!card.shown)return html+'<button class="solve" onclick="smart.reveal()">Сверить с образцом</button>'
-  const body=q.body.split('\n').map(l=>l.startsWith('#')?'<h4>'+l.slice(1)+'</h4>':l.startsWith('=')?'<div class="eq">'+l.slice(1)+'</div>':'<p>'+l.replaceAll(' < ',' &lt; ')+'</p>').join('')
+  const body=lectureAnswer(q)
   const marks=exam.rubric[x.i].split('|').map((m,i)=>`<label class="exCheck"><input id="smartMark${i}" type="checkbox" ${card.status===null?'':'disabled'} ${card.marks[i]?'checked':''} onchange="smart.mark(${i},this.checked)">${m}${x.criteria[i]?' · раньше пропущено '+x.criteria[i]+' раз':''}</label>`).join('')
-  return html+'<section id="smartAnswer"><h4>Образец ответа</h4>'+body+'<div class="thRefs">'+q.refs.map(([i,p])=>'<button class="blue" onclick="read('+i+','+p+')">'+docs[i][0]+' · с. '+p+'</button>').join('')+'</div><h4>Отметь, что было в твоём ответе</h4>'+marks+(card.status===null?'<button class="solve" onclick="smart.rate()">Учесть самооценку</button>':'<p id="smartScore" class="exText">'+(card.status===0?'Все пункты учтены. Вопрос будет встречаться реже.':'Вопрос стоит повторить. Он будет попадаться чаще.')+'</p>')+'</section>'
+  return html+'<section id="smartAnswer"><h4>Образец ответа</h4>'+body+'<div class="thRefs">'+lectureRefs(q)+'</div><h4>Отметь, что было в твоём ответе</h4>'+marks+(card.status===null?'<button class="solve" onclick="smart.rate()">Учесть самооценку</button>':'<p id="smartScore" class="exText">'+(card.status===0?'Все пункты учтены. Вопрос будет встречаться реже.':'Вопрос стоит повторить. Он будет попадаться чаще.')+'</p>')+'</section>'
  }
  function practiceCard(x){
   const g=exercise()

@@ -31,8 +31,8 @@ function mark(code,b){
 }
 function card(x){
  const key=x.code,done=known.has(key)
- let body=x.body.split('\n').map(s=>s.startsWith('#')?'<h4>'+s.slice(1)+'</h4>':s.startsWith('=')?'<div class="eq">'+s.slice(1)+'</div>':'<p>'+s.replaceAll(' < ',' &lt; ')+'</p>').join('')
- const refs=x.refs.map(([i,p])=>'<button class="blue" onclick="read('+i+','+p+')">'+icon('book')+docs[i][0]+' · с. '+p+'</button>').join('')
+ let body=lectureAnswer(x)
+ const refs=lectureRefs(x)
  const nums=x.nums.map(n=>'<button title="'+tasks[n-1].title+'" onclick="openExample('+n+')">№ '+n+'</button>').join('')
  return `<article class="theoryCard"><header class="thTitle"><span class="num">${key}</span><div><small>${names[x.section]}</small><h3>${x.title}</h3></div></header><p class="thPrompt">${esc(x.prompt)}</p>
  <details class="thAnswer"><summary><span>Показать ответ</span><span>Скрыть ответ</span>${icon('down')}</summary><div>${body}</div></details>
@@ -49,3 +49,31 @@ function renderTheory(){
 }
 return {render:renderTheory,filters,reset,clear,shuffle,mark,pending,matches}
 })()
+function lectureAnswer(x){
+ const text=x.body.split('\n').map(l=>{
+  let t=l.slice(1).replaceAll(' < ',' &lt; ')
+  if(l.startsWith('#'))return '<h4>'+t+'</h4>'
+  if(l.startsWith('!'))return '<p class="lectureNote"><b>Пояснение к лекции</b> '+t+'</p>'
+  if(l.startsWith('='))return '<div class="eq'+(t.startsWith('│')?' lectureDet':'')+'">'+t+'</div>'
+  return '<p>'+l.replaceAll(' < ',' &lt; ')+'</p>'
+ }).join('')
+ const i=questions.indexOf(x)
+ return '<div class="lectureText">'+text+'</div><details class="originalDeck" ontoggle="if(this.open&&!this.querySelector(\'img\'))lecturePage(this,'+i+',0)"><summary>Оригиналы слайдов · '+x.refs.length+'</summary><div class="lectureView"></div></details>'
+}
+function lecturePage(deck,i,k){
+ const q=questions[i],refs=q.refs,[id,p]=refs[k],name=docs[id][0]+' · с. '+p
+ const src=typeof assets==='undefined'?'pages/'+id+'-'+p+'.jpg':assets['pages/'+id+'-'+p+'.jpg']
+ const goTo=j=>'lecturePage(this.closest(\'.originalDeck\'),'+i+','+j+')'
+ const box=deck.querySelector('.lectureView')
+ box.innerHTML='<div class="deckNav"><button type="button" aria-label="Предыдущий слайд" '+(!k?'disabled':'')+' onclick="'+goTo(k-1)+'">←</button><select aria-label="Страница лекции" onchange="lecturePage(this.closest(\'.originalDeck\'),'+i+',+this.value)">'+refs.map(([d,s],j)=>'<option value="'+j+'" '+(j===k?'selected':'')+'>'+docs[d][0]+' · с. '+s+'</option>').join('')+'</select><button type="button" aria-label="Следующий слайд" '+(k===refs.length-1?'disabled':'')+' onclick="'+goTo(k+1)+'">→</button></div><button type="button" class="deckImage" aria-label="Увеличить слайд" onclick="read('+id+','+p+')"><img alt="'+name+'"></button><small>'+(k+1)+' из '+refs.length+' · Нажми на слайд, чтобы увеличить</small>'
+ box.querySelector('img').src=src
+}
+function lectureRefs(x){
+ const groups=[]
+ for(let [d,p] of x.refs){
+  let g=groups.at(-1)
+  if(g&&g.d===d&&g.end===p-1)g.end=p
+  else groups.push({d,start:p,end:p})
+ }
+ return groups.map(({d,start,end})=>'<button type="button" class="blue" onclick="read('+d+','+start+')">'+icon('book')+docs[d][0]+' · с. '+start+(end===start?'':'–'+end)+'</button>').join('')
+}

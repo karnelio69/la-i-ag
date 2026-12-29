@@ -20,3 +20,20 @@
 .thRefs{font-size:14px;margin:17px 0;gap:12px 20px}
 .thFooter{padding-top:14px;border-top:1px solid #e8edf5}
 @media(max-width:600px){.theoryCard{padding:16px 14px}.thTitle h3{font-size:17px}.thTitle small{display:block}.thTitle .num{min-width:44px}.thDoc{margin-left:0}#theoryBar button:last-child{margin-left:0}.thAnswer .eq{overflow-wrap:anywhere}}
+
+/* lectureView */
+.lectureText{font-size:16px;line-height:1.6;overflow-wrap:anywhere;min-width:0}
+.lectureText h4{color:#2045a1;margin:20px 0 8px}
+.lectureText .lectureNote{padding:12px 15px;border-left:3px solid #d89c37;background:#fff7e6;color:#62420a;border-radius:6px}
+.lectureNote b{display:block}
+.lectureText .lectureDet{font-family:Consolas,monospace;white-space:pre;overflow-x:auto}
+.originalDeck{background:#f3f6fe;border:1px solid #dae4fd;border-radius:12px;padding:0;margin:18px 0;overflow:hidden}
+.originalDeck>summary{display:block;font-weight:600;color:#1f489f;cursor:pointer;padding:13px 15px;background:transparent}
+.originalDeck>summary:before{content:'＋';margin-right:9px}
+.originalDeck[open]>summary:before{content:'−'}
+.lectureView{padding:0 12px 12px}.lectureView small{display:block;text-align:center;margin:8px 0 0}
+.deckNav{display:flex;align-items:center;gap:8px;justify-content:center;margin:0 0 10px}
+.deckNav button,.deckNav select{font:inherit;border:1px solid #cbd9f1;border-radius:9px;padding:8px;background:white;color:#1c418a;min-width:0}
+.deckNav select{max-width:72%;font-size:15px}.deckNav button{min-width:40px}.deckNav button:disabled{opacity:.35}
+.lectureView .deckImage{display:block;padding:0;width:100%;height:auto;background:white;cursor:zoom-in}
+.lectureView .deckImage img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
