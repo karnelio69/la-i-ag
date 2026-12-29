@@ -1,0 +1,24 @@
+.solve{width:100%;margin:12px 0 0;padding:13px 15px;justify-content:flex-start;background:#2c59d7;color:#fff;border-radius:10px;font-weight:600;scroll-margin-top:14px}
+.solve:hover,.solve[aria-expanded=true]{background:#2046b8;color:#fff}
+.solve svg:last-child{margin-left:auto}
+.solve[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+.steps{max-width:100%;line-height:1.62;color:#273753;overflow-wrap:anywhere}
+.steps h3{display:flex;align-items:baseline;gap:12px;font-size:18px;margin:26px 0 9px;line-height:1.35;color:#14254a}
+.steps h3 span{flex:none;display:inline-grid;place-items:center;background:#eaf0ff;color:#254fcb;border-radius:50%;width:29px;height:29px;font-size:15px}
+.steps p{margin:9px 0}
+.eq{font:19px/1.6 "Cambria Math",Cambria,Georgia,serif;padding:8px 14px;background:#f5f8fe;border-left:3px solid #90abf6;overflow-x:auto;margin:6px 0;font-variant-numeric:lining-nums;color:#142753}
+.mat{display:inline-table;vertical-align:middle;border:solid #2c416f;border-width:0 2px;border-radius:9px/50%;padding:2px 6px;margin:4px 2px;font:18px/1.42 Cambria,Georgia,serif}
+.mat span{display:table-row}.mat em,.mat i{display:table-cell;text-align:center;padding:1px 7px;font-style:normal;white-space:nowrap}.mat i{border-left:1px solid #9aa9c7;padding:0}
+.answer{border-radius:11px;background:#e7f8f2;padding:15px 19px;margin:20px 0 15px;color:#0f554a;overflow:auto;font-size:17px}
+.answer b{display:block;color:#087363;font-size:14px;margin-bottom:4px}
+.steps figure{margin:16px auto;text-align:center;max-width:540px}
+.steps figure svg{width:100%;height:auto;max-width:360px;stroke:none;fill:#162951;font:15px "Segoe UI",sans-serif;background:#f9fbff;border:1px solid #dae3fa;border-radius:12px}
+#surface svg{max-width:530px}.steps figcaption,.steps label{font-size:14px;color:#455777}
+.steps label{margin-top:10px}.steps input{accent-color:#345fe1;cursor:pointer;height:38px;min-width:0}
+@media(max-width:600px){.steps h3{font-size:17px}.eq{font-size:17px;padding:8px}.mat em{padding:1px 4px}.mat{font-size:16px}.steps{font-size:16px}.body{min-width:0}.answer{padding:12px}.steps figure{margin:12px 0}}
+.steps label{white-space:nowrap}.steps label input{flex:1;width:0}
+
+.detCourse .mat{border-radius:0}.hornerCourse .mat span:first-child em{border-bottom:1px solid #536280}
+.courseNote{padding:14px 16px;border:1px solid #ccdbf7;border-radius:12px;background:#f6f9ff;margin:14px 0;font-size:15px;line-height:1.5}.courseNote p{margin:5px 0}.courseNote button.blue{white-space:normal;text-align:left;padding:5px;max-width:100%;height:auto}.steps .eq small{white-space:normal}.steps .eq{max-width:100%}.steps .answer{overflow-x:auto}
+
+.courseHorner{border-collapse:collapse;font:inherit}.courseHorner td{padding:4px 11px;text-align:right;border:1px solid #c8d6ed}.courseHorner tr:first-child,.courseHorner td:first-child{background:#e2ecfe;color:#25488e;font-weight:bold}.courseHorner .courseRest{border-left:2px solid #345f99;background:#e1f3eb}

@@ -1,0 +1,22 @@
+.thDoc{margin-left:auto;font-size:15px}
+#theoryBar,.thTitle,.thRefs,.thFooter,.thAnswer summary{display:flex;align-items:center;gap:12px}
+#theoryBar,.thRefs,.thFooter{flex-wrap:wrap}
+#theoryBar{margin:20px 0;scroll-margin:20px}
+#theoryBar button:first-child{background:#2857d5;color:white;border:0;padding:11px 16px;font-weight:600}
+#theoryBar button:last-child,.thFooter>.action{margin-left:auto}
+.theoryCard{padding:21px 24px;line-height:1.55}
+.theoryCard .thTitle{padding:0;gap:15px}
+.thTitle h3{margin:0;font-size:19px;line-height:1.35}
+.thTitle .num{font-size:16px;min-width:52px}
+.thPrompt{margin:14px 0;color:#354661}
+.thAnswer{background:transparent;padding:0;font-size:16px}
+.thAnswer summary{background:#eef3ff;padding:11px 15px;border-radius:10px;justify-content:space-between}
+.thAnswer summary::-webkit-details-marker{display:none}
+.thAnswer summary span+span,.thAnswer[open] summary span:first-child{display:none}
+.thAnswer[open] summary span+span{display:inline}
+.thAnswer[open] svg{transform:rotate(180deg)}
+.thAnswer p,.thAnswer h4{margin:13px 0}
+.thAnswer h4{color:#2045a1}
+.thRefs{font-size:14px;margin:17px 0;gap:12px 20px}
+.thFooter{padding-top:14px;border-top:1px solid #e8edf5}
+@media(max-width:600px){.theoryCard{padding:16px 14px}.thTitle h3{font-size:17px}.thTitle small{display:block}.thTitle .num{min-width:44px}.thDoc{margin-left:0}#theoryBar button:last-child{margin-left:0}.thAnswer .eq{overflow-wrap:anywhere}}

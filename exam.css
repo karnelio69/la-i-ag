@@ -1,0 +1,45 @@
+.examIntro{padding:clamp(16px,3vw,34px);line-height:1.55}
+.examIntro h3,.exam h3{margin:5px 0 12px;font-size:21px}
+.examIntro label{width:fit-content;color:#193159;font-weight:600;margin:18px 0 9px;background:#f6f9ff}
+.examIntro input{width:84px;font-size:19px;text-align:right}
+.examIntro .solve,.exam .solve{width:auto;justify-content:center;padding:12px 22px}
+.exRow,.exTabs{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.exRow .solve{margin:0 0 0 auto}
+.exSticky{position:sticky;top:0;z-index:3;background:#f6f8fd;padding:10px 0}
+#examTime{font-size:23px;letter-spacing:1px;color:#2453c9;font-variant-numeric:tabular-nums;margin-left:6px}
+#examTime.urgent{color:#bb3521}
+.exTabs{display:grid;grid-template-columns:repeat(4,1fr);margin-top:13px;gap:7px}
+.exTabs button{background:white;border:1px solid #dfe6f3;padding:11px 5px;border-radius:10px;justify-content:center;font-size:15px}
+.exTabs button[aria-pressed=true]{color:white;background:#2959da;border-color:#2959da}
+#examNote{color:#51607e;font-size:14px;margin:6px 0 14px}
+#confirmation{padding:14px 18px;border:1px solid #e8c999;background:#fff9ed;border-radius:12px;margin:10px 0}
+#confirmation p{margin:0 0 10px}
+.exam textarea{font:inherit;line-height:1.55;color:inherit;width:100%;margin:8px 0;resize:vertical;border-radius:10px;border:1px solid #bdcce6;padding:14px}
+.exam label{border:0;padding:0;color:#253556}
+.exBottom{margin-top:20px}
+.exText{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;border-left:3px solid #adc1ff;background:#f7f9ff}
+.exam .exCheck{cursor:pointer;gap:10px;padding:8px 0}
+.exam .exCheck input{width:19px;height:19px;flex:none;accent-color:#305fe2}
+.exam .steps{overflow-wrap:anywhere}
+.exam .eq{max-width:100%}
+.exam article>h4{margin:16px 0 8px}
+.exam fieldset{margin-bottom:10px}
+@media(max-width:620px){.exTabs{grid-template-columns:1fr 1fr}.exTabs button{padding:7px}.exSticky{padding:6px 0}.exRow{gap:7px}#examTime{font-size:19px}.exRow .action{padding:8px}.examIntro .solve{width:100%}}
+@media(max-height:510px){.exSticky{position:static}}
+
+.examProgress{margin:18px 0;padding:16px;background:#eef3ff;border-radius:12px;display:grid;gap:8px;color:#23479e}
+.examProgress progress{width:100%;height:10px;accent-color:#2c59d7;border:0;border-radius:10px;overflow:hidden;background:#d7e1fb}
+.examProgress progress::-webkit-progress-bar{background:#d7e1fb}
+.examProgress progress::-webkit-progress-value{background:#2c59d7}
+.jtabs,.jBack{margin-bottom:18px}
+.jCard{padding:20px 24px}
+.jCard h3{margin:12px 0 4px;font-size:20px}
+.jCard p{margin:6px 0 12px;color:#405375}
+.jTags{display:flex;flex-wrap:wrap;gap:7px}
+.jTags span{font-size:14px;padding:4px 11px;border-radius:20px;background:#e9f8f2}
+.jTags span.retry{background:#fff1e6}
+.jCard .exRow:last-child,#redoLinks:not(:empty){border-top:1px solid #e8edf5;padding-top:14px;margin-top:16px}
+.jAgain{margin-top:14px;color:#2354c8;border-color:#becff3;font-weight:600}
+#redoForm{margin:18px 0}
+#redoMsg{color:#344d81}
+@media(max-width:600px){.jCard{padding:16px}.jCard .exRow:last-child .action{width:100%;justify-content:center}}

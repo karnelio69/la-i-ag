@@ -1,0 +1,31 @@
+.stTiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stTiles article{padding:16px;display:grid;grid-template-rows:auto 1fr auto;gap:4px}
+.stTiles b{font-size:26px;color:#2453c9}
+.stBox{padding:22px;line-height:1.55}
+.stBox h3{margin:0;font-size:20px}
+.stBox h4{margin:18px 0 4px}
+.stNav,.stKey{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px}
+.stKey{margin:14px 0;color:#516380}
+.stKey span:before{display:inline-block;content:'';width:11px;height:11px;border-radius:3px;margin-right:6px;background:#3563df}
+.stKey span+span:before,.stStack .stTheory{background:#15967e}
+.stPlot,.stTable{overflow-x:auto;margin-bottom:12px}
+.stBars{display:flex;gap:8px;min-width:100%;width:max-content;margin:auto}
+.stBar{display:grid;grid-template-rows:24px 144px auto;text-align:center;gap:4px;justify-items:center;justify-content:center;flex:1;min-width:52px;padding:4px 0;font-size:14px}
+.stBar:hover{background:#f4f7ff;border-radius:8px}
+.stStack{width:34px;height:144px;display:flex;justify-content:flex-end;flex-direction:column;border-radius:6px;overflow:hidden;background:repeating-linear-gradient(to top,#d9e3f7 0 1px,#edf2fb 1px 36px)}
+.stStack i{background:#3563df}
+.stDiff{background:#eef4ff;border-radius:10px;padding:12px;color:#23479e;margin:12px 0 0}
+.stAdvice{border-top:1px solid #e6ecf5;padding:13px 0;margin-top:8px}
+.stAdvice h4{margin:3px 0}.stAdvice .stNav{margin-top:10px}
+.stAdvice .action{color:#2751be}
+.stTable table{border-collapse:collapse;width:100%;font-size:14px;text-align:center}
+.stTable th,.stTable td{padding:12px 9px;border-bottom:1px solid #e8edf5}
+.stTable th{background:#f5f8fe;color:#435677;font-weight:600}
+.stTable :is(th,td):first-child{text-align:left;min-width:175px}
+@media(max-width:1100px){.stTiles{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.stTiles{gap:7px}.stTiles article{padding:10px}.stBox{padding:15px}.stTiles b{font-size:22px}.stBar{min-width:49px}.stTable table,.stTable tbody,.stTable tr{display:block}.stTable thead{display:none}.stTable tr{border-top:1px solid #e1e9fa;padding:10px 0}.stTable td{display:flex;justify-content:space-between;padding:3px 0;border:0}.stTable td:not(:first-child):before{content:attr(data-name);color:#516380}}
+
+.stSubject{margin-top:16px}
+.stTrack{height:8px;background:#e8edf7;border-radius:6px;overflow:hidden;margin:6px 0}
+.stTrack i{display:block;height:100%;background:#3563df;border-radius:6px}
+.stPlot{direction:rtl}.stBars{direction:ltr}

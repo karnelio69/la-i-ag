@@ -1,0 +1,38 @@
+body.training .wrap>label{display:none}
+.trainer>article{padding:24px;overflow-wrap:anywhere}
+.trainer h3{margin:0 0 15px}
+.trainer .related+h3{margin-top:24px}
+.trainbar,.trainbuttons{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 18px}
+.trainer select{font:inherit;color:#1c3462;background:white;max-width:100%;border:1px solid #cbd6ef;padding:12px 10px;border-radius:10px;min-width:0}
+.trainbar select{flex:1 1 270px;width:100%}
+.trainbar button,.trainbuttons button{background:white;justify-content:center;min-height:44px;font-size:16px;padding:10px 18px}
+.trainer fieldset{margin:16px 0;padding:0;border:0;min-width:0}
+.trainer legend{font-weight:600;margin-bottom:8px;padding:0}
+.ansgrid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:7px;max-width:calc(var(--cols)*148px)}
+.ansgrid input{border:1px solid #b9c9e6;border-radius:9px;text-align:center;background:#f9fbff;height:45px;padding:0 3px;min-width:0}
+.ansgrid input:focus{border-color:#295fe3;box-shadow:0 0 0 2px #e6ecff}
+.verdict{font-size:14px;margin-top:5px}
+.pass{color:#05734c}.retry{color:#a3481b}
+.trainbuttons{margin:16px 0 0}
+.trainbuttons .solve{background:#2c59d7;margin:0;width:auto}
+.trainbuttons .solve:hover{background:#2046b8}
+#reveal,#trainingTop{scroll-margin:16px}
+.trainer .eq{overflow-wrap:normal}
+.trainer .eq .eq{padding:6px;border:0}
+.trainer .answer strong{font:18px Cambria,serif}
+.practiceLink{margin-top:12px;padding:12px 15px;width:100%;justify-content:center;border:1px solid #c5d6ff;border-radius:10px;color:#2451c9;font-weight:600}
+.practiceLink:hover{background:#eef4ff}
+@media(max-width:600px){.trainer>article{padding:14px}.trainbuttons button,.trainbuttons .solve,.trainbar button{width:100%}.trainer .mat em{padding:0 3px}.trainer .eq{padding:8px 5px}}
+#bankPicker{background:white;border:1px solid #dfe6f3;padding:17px 20px;border-radius:15px;margin-bottom:16px}
+.bankHead,.bankFoot{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.bankHead{margin-bottom:13px}
+.bankGrid{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:6px}
+.bankGrid button{min-height:36px;border-radius:8px;font-size:14px;justify-content:center;background:#f2f5fc;border:1px solid transparent;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bankGrid button.passed{background:#e2f6ef;color:#076447}
+.bankGrid button:hover{border-color:#3866e7}
+.bankGrid button[aria-pressed=true]{background:#2959da;color:white;font-weight:600}
+.bankFoot .action{background:white;font-weight:600}
+@media(max-width:1150px){.bankGrid{grid-template-columns:repeat(10,minmax(0,1fr))}}
+@media(max-width:590px){#bankPicker{padding:12px}.bankGrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.bankGrid button{font-size:13px}.bankHead{gap:4px}}
+
+.smartWhy{background:#edf3ff;color:#25488e;border-left:3px solid #4774e9;padding:12px 16px;margin-bottom:18px;border-radius:10px;font-size:15px;line-height:1.55}.smartWhy b{display:block;margin-bottom:4px}.smart #smartAnswer,.smart #smartScore{scroll-margin:20px}.smart .exBottom{border-top:1px solid #e6ecf5;padding-top:16px}.smart .exBottom .action{background:#2859d9;color:white;font-size:16px;padding:12px 16px}.smart #smartStorage:empty{margin:0 0 16px}.smart #smartAnswer{margin-top:15px}

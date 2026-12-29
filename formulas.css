@@ -1,0 +1,15 @@
+.ffilter,.fnums,.footFormula{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ffilter button,.fnums button{font-size:14px;padding:7px 12px;border-radius:20px;background:#fff;border:1px solid #dce4f2}
+.ffilter button[aria-pressed=true]{color:white;background:#2c59d7;border-color:#2c59d7}
+.fgroup{margin:26px 0 12px;color:#425678;font-weight:600;font-size:17px}
+.formula{padding:21px 24px;line-height:1.55;overflow-wrap:anywhere}
+.formula h3{margin:0 0 12px;font-size:19px;color:#14254a}
+.formula p{margin:12px 0 0;color:#304262}
+.formula p b{display:block;color:#1f3152;font-size:14px;margin-bottom:2px}
+.footFormula{justify-content:space-between;margin-top:16px;padding-top:13px;border-top:1px solid #e6ecf5;font-size:14px;gap:14px}
+.fnums button{padding:4px 10px;background:#edf3ff;color:#2551c2;border-color:transparent}
+.fnums button:hover,.ffilter button:hover{border-color:#6286ec}
+.related{padding:0;background:transparent;font-size:16px}
+.related summary{background:#edf3ff;border-radius:10px;padding:12px 15px;font-size:15px}
+.related .formula{margin:12px 0}
+@media(max-width:600px){.formula{padding:15px 13px}.formula h3{font-size:17px}.ffilter button{padding:6px 9px}}
